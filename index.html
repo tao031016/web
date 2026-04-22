@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>蜗牛助眠 · 缓慢入静</title>
+  <!-- 极简主义 · 呼吸感设计 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background-color: #F9F6F0;  /* 暖沙色 / 燕麦色基底 */
+      color: #1A1A1A;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    /* 极简容器 */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    /* 导航栏 —— 半透明毛玻璃 */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background-color: rgba(0, 0, 0, 0.2);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      transition: background 0.3s;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 48px;
+    }
+
+    .logo {
+      font-weight: 350;
+      font-size: 1.6rem;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .logo i {
+      font-size: 1.8rem;
+      color: #FFFFFF;
+      opacity: 0.9;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 48px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #FFFFFF;
+      font-weight: 350;
+      font-size: 1.1rem;
+      letter-spacing: -0.01em;
+      transition: opacity 0.2s;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.7;
+    }
+
+    /* 每一屏都拥有足够留白 */
+    .section {
+      padding: 120px 0;
+      border-bottom: 1px solid rgba(26, 26, 26, 0.04);
+    }
+
+    .section:last-of-type {
+      border-bottom: none;
+    }
+
+    /* 英雄区 - 修改为白色文字，添加背景视频 */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding: 0 0 40px;
+      color: #FFFFFF;
+      overflow: hidden;
+    }
+    
+    /* 背景视频样式 */
+    .hero-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+    
+    /* 添加深色遮罩层确保文字可读性 */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 0;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-size: clamp(3.5rem, 10vw, 5.8rem);
+      font-weight: 280;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+      color: #FFFFFF;
+    }
+
+    .hero-sub {
+      font-size: 1.4rem;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 48px;
+      max-width: 600px;
+    }
+
+    /* 声波线条背景 (极简) - 改为白色 */
+    .wave-lines {
+      position: absolute;
+      right: 0;
+      top: 20%;
+      width: 40%;
+      height: 300px;
+      opacity: 0.3;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .wave-line {
+      stroke: #FFFFFF;
+      stroke-width: 0.8;
+      fill: none;
+      animation: drift 18s infinite alternate ease-in-out;
+    }
+
+    @keyframes drift {
+      0% { transform: translateY(0px) scaleX(1); }
+      100% { transform: translateY(-20px) scaleX(0.98); }
+    }
+
+    .cta-button {
+      display: inline-block;
+      background: transparent;
+      border: 1px solid #FFFFFF;
+      color: #FFFFFF;
+      padding: 18px 48px;
+      border-radius: 60px;
+      font-size: 1.2rem;
+      font-weight: 350;
+      text-decoration: none;
+      letter-spacing: -0.01em;
+      transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      backdrop-filter: blur(4px);
+      cursor: pointer;
+    }
+
+    .cta-button:hover {
+      background: #FFFFFF;
+      color: #1A1A1A;
+      border-color: #FFFFFF;
+    }
+
+    /* 网格布局 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .section-title {
+      font-size: 2.4rem;
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+      color: #1A1A1A;
+    }
+
+    .section-desc {
+      font-size: 1.2rem;
+      color: #6B6B6B;
+      font-weight: 300;
+      margin-bottom: 32px;
+    }
+
+    /* 状态标签组 */
+    .state-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .state-pill {
+      background: transparent;
+      border: 1px solid rgba(26, 26, 26, 0.15);
+      padding: 12px 28px;
+      border-radius: 60px;
+      font-size: 1.1rem;
+      font-weight: 320;
+      color: #1A1A1A;
+      transition: all 0.2s;
+      cursor: default;
+      backdrop-filter: blur(4px);
+    }
+
+    .state-pill i {
+      margin-right: 8px;
+      opacity: 0.6;
+    }
+
+    .state-pill:hover {
+      background: rgba(95, 122, 140, 0.04);
+      border-color: #5F7A8C;
+    }
+
+    /* AI 声景生成器核心区 */
+    .ai-core-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .sound-circle {
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(26,26,26,0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 20px 40px -20px rgba(0,0,0,0.05);
+      transition: box-shadow 0.4s;
+    }
+
+    .sound-circle:hover {
+      box-shadow: 0 0 0 1px rgba(95,122,140,0.1), 0 30px 50px -30px rgba(0,0,0,0.1);
+    }
+
+    .freq-label {
+      font-size: 2.8rem;
+      font-weight: 280;
+      letter-spacing: -0.02em;
+      color: #1A1A1A;
+    }
+
+    .freq-unit {
+      font-size: 1rem;
+      font-weight: 300;
+      color: #6B6B6B;
+      margin-left: 4px;
+    }
+
+    .wave-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 40px;
+      margin: 16px 0 8px;
+    }
+
+    .wave-bar {
+      width: 4px;
+      height: 18px;
+      background: #5F7A8C;
+      opacity: 0.4;
+      border-radius: 4px;
+      animation: breathe 2.4s infinite ease-in-out;
+    }
+
+    .wave-bar:nth-child(2) { height: 26px; animation-delay: 0.2s; }
+    .wave-bar:nth-child(3) { height: 14px; animation-delay: 0.5s; }
+    .wave-bar:nth-child(4) { height: 32px; animation-delay: 0.1s; }
+    .wave-bar:nth-child(5) { height: 20px; animation-delay: 0.6s; }
+
+    @keyframes breathe {
+      0%, 100% { transform: scaleY(0.8); opacity: 0.3; }
+      50% { transform: scaleY(1.4); opacity: 0.7; }
+    }
+
+    .play-hint {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: #6B6B6B;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+
+    /* 睡眠仪表盘卡片 */
+    .sleep-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(26,26,26,0.05);
+      padding-bottom: 16px;
+    }
+
+    .stat-label {
+      font-size: 1.1rem;
+      font-weight: 320;
+      color: #1A1A1A;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 300;
+      letter-spacing: -0.02em;
+    }
+
+    .progress-ring {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .ring-placeholder {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: conic-gradient(#5F7A8C 0deg 320deg, rgba(26,26,26,0.05) 320deg 360deg);
+      transform: rotate(-90deg);
+    }
+
+    /* 横向滚动内容库 */
+    .scroll-x {
+      overflow-x: auto;
+      overflow-y: visible;
+      display: flex;
+      gap: 32px;
+      padding: 20px 0 40px;
+      scrollbar-width: none; /* Firefox隐藏 */
+      -ms-overflow-style: none;
+      cursor: grab;
+      scroll-behavior: smooth;
+    }
+
+    .scroll-x::-webkit-scrollbar {
+      display: none;
+    }
+
+    .sound-card {
+      flex: 0 0 260px;
+      padding: 28px 24px;
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: 1px solid rgba(26,26,26,0.03);
+      border-radius: 28px;
+      transition: all 0.3s;
+    }
+
+    .sound-card:hover {
+      background: rgba(255,255,255,0.5);
+      border-color: rgba(95,122,140,0.15);
+    }
+
+    .sound-name {
+      font-size: 1.6rem;
+      font-weight: 280;
+      margin-bottom: 24px;
+      letter-spacing: -0.02em;
+    }
+
+    .mini-wave {
+      display: flex;
+      gap: 4px;
+      height: 24px;
+      align-items: flex-end;
+    }
+
+    .mini-wave span {
+      width: 4px;
+      background: #5F7A8C;
+      opacity: 0.4;
+      border-radius: 4px;
+      height: 8px;
+    }
+
+    /* AI对话气泡 */
+    .chat-demo {
+      max-width: 560px;
+      margin-top: 40px;
+    }
+
+    .bubble {
+      padding: 18px 24px;
+      border-radius: 28px;
+      margin-bottom: 16px;
+      width: fit-content;
+      max-width: 85%;
+      font-weight: 300;
+      backdrop-filter: blur(8px);
+    }
+
+    .bubble.user {
+      background: rgba(26,26,26,0.03);
+      border: 1px solid rgba(26,26,26,0.04);
+      margin-left: auto;
+      color: #1A1A1A;
+    }
+
+    .bubble.ai {
+      background: rgba(95,122,140,0.04);
+      border: 1px solid rgba(95,122,140,0.1);
+      color: #1A1A1A;
+    }
+
+    /* 社区切片 */
+    .community-slice {
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 64px 48px;
+      border-radius: 48px;
+      border: 1px solid rgba(26,26,26,0.03);
+      text-align: center;
+    }
+
+    .community-text {
+      font-size: 2rem;
+      font-weight: 280;
+      letter-spacing: -0.02em;
+      color: #1A1A1A;
+    }
+
+    .community-sub {
+      margin-top: 12px;
+      color: #6B6B6B;
+      font-weight: 300;
+    }
+
+    /* 蜗牛足迹动画 */
+    .snail-trail {
+      position: relative;
+      height: 2px;
+      width: 100%;
+      margin: 40px 0 0;
+      overflow: hidden;
+    }
+
+    .trail-line {
+      position: absolute;
+      width: 120%;
+      height: 1px;
+      background: repeating-linear-gradient(90deg, #5F7A8C 0px, #5F7A8C 6px, transparent 6px, transparent 18px);
+      opacity: 0.2;
+      animation: crawl 60s linear infinite;
+    }
+
+    @keyframes crawl {
+      0% { transform: translateX(-10%); }
+      100% { transform: translateX(0%); }
+    }
+
+    /* 页脚 */
+    .footer {
+      padding: 48px 0;
+      color: #6B6B6B;
+      font-weight: 300;
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid rgba(26,26,26,0.03);
+    }
+
+    .footer a {
+      color: #6B6B6B;
+      text-decoration: none;
+      margin-left: 32px;
+    }
+
+    /* 响应式 */
+    @media (max-width: 900px) {
+      .container { padding: 0 24px; }
+      .nav { padding: 16px 24px; }
+      .grid-2 { grid-template-columns: 1fr; gap: 48px; }
+      .section { padding: 80px 0; }
+      .hero h1 { font-size: 3.2rem; }
+      .community-text { font-size: 1.6rem; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { gap: 24px; }
+      .logo { font-size: 1.3rem; }
+      .hero {
+        background-position: 60% center;
+      }
+    }
+
+    /* 加载螺旋 (蜗牛壳意象) */
+    .spiral-loader {
+      display: none; /* 仅在需要时展示，作为点缀 */
+    }
+
+    /* 点缀的蜗牛足迹 */
+    .snail-icon-subtle {
+      opacity: 0.2;
+      font-size: 0.9rem;
+    }
+    
+    /* 图片描述文字样式 */
+    .image-credit {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.8rem;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body>
+  <!-- 导航：半透明毛玻璃，极简 -->
+  <header class="header">
+    <div class="nav">
+      <a href="#" class="logo">
+        <i class="fas fa-snail"></i> 
+        <span>蜗牛助眠 · WONIU</span>
+      </a>
+      <div class="nav-links">
+        <a href="#">功能</a>
+        <a href="#">科学</a>
+        <a href="#">下载 App</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 英雄区 · 已添加背景视频 -->
+    <section class="hero">
+      <!-- 背景视频 -->
+      <video class="hero-video" autoplay muted loop playsinline>
+        <source src="vid/v1.mp4" type="video/mp4">
+        您的浏览器不支持视频标签。
+      </video>
+      
+      <div class="container hero-content">
+        <h1>让入睡，<br>回归缓慢的本能。</h1>
+        <div class="hero-sub">AI 深知你今晚需要怎样的寂静。基于状态生成个性化声景，给思绪一张柔软的床。</div>
+        <a class="cta-button">开启放松 <i class="fas fa-arrow-right" style="margin-left: 12px; font-size: 0.9rem;"></i></a>
+        
+        <!-- 极细声波线条 - 已改为白色 -->
+        <svg class="wave-lines" viewBox="0 0 400 300" preserveAspectRatio="none">
+          <path class="wave-line" d="M0,150 Q50,100 100,150 T200,150 T300,150 T400,150" />
+          <path class="wave-line" d="M0,180 Q60,120 120,180 T240,180 T360,180 T400,180" opacity="0.5" />
+          <path class="wave-line" d="M0,210 Q70,160 140,210 T280,210 T400,210" opacity="0.3" />
+        </svg>
+      </div>
+      
+      <!-- 视频信息 -->
+      <div class="image-credit">宁静的夜晚，耳机助眠 | AI生成</div>
+    </section>
+
+    <!-- AI 声景生成器 —— 功能即界面 -->
+    <section class="section">
+      <div class="container grid-2">
+        <div>
+          <h2 class="section-title">你的状态，<br>是唯一的乐谱。</h2>
+          <p class="section-desc">AI 实时解析情绪与环境，生成只属于此刻的声景频率。</p>
+          <div class="state-tags">
+            <div class="state-pill"><i class="fa-regular fa-face-tired"></i> 焦虑难眠</div>
+            <div class="state-pill"><i class="fa-regular fa-brain"></i> 思绪过载</div>
+            <div class="state-pill"><i class="fa-regular fa-bolt"></i> 快速充电</div>
+          </div>
+        </div>
+        <div class="ai-core-visual">
+          <div class="sound-circle" id="soundCircle">
+            <div class="freq-label">432 <span class="freq-unit">Hz</span></div>
+            <div class="wave-bars">
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+            </div>
+            <div class="play-hint">
+              <i class="fa-regular fa-circle-play"></i> Theta · 深度放松
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 睡眠监测仪表盘 · 极繁数据极简呈现 -->
+    <section class="section">
+      <div class="container grid-2">
+        <div>
+          <h2 class="section-title">你的睡眠，<br>AI 比闹钟更懂你。</h2>
+          <p class="section-desc">60+ 项指标，凝练成一眼即知的安宁。</p>
+        </div>
+        <div class="sleep-stats">
+          <div class="stat-item">
+            <span class="stat-label">睡眠评分</span>
+            <div class="progress-ring">
+              <div class="ring-placeholder"></div>
+              <span class="stat-value">92</span>
+            </div>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">深睡</span>
+            <span class="stat-value">3h 12m</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">REM</span>
+            <span class="stat-value">1h 45m</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">入睡用时</span>
+            <span class="stat-value">14min</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 内容图书馆 · 隐藏的丰富 (横向沉浸滚动) -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title" style="margin-bottom: 16px;">1000+ 种寂静的形态。</h2>
+        <p class="section-desc" style="margin-bottom: 8px;">滑动 · 倾听万籁</p>
+      </div>
+      <div class="scroll-x">
+        <div class="sound-card">
+          <div class="sound-name">富士山脚下的雨</div>
+          <div class="mini-wave">
+            <span style="height: 18px;"></span><span style="height: 28px;"></span><span style="height: 14px;"></span><span style="height: 32px;"></span><span style="height: 22px;"></span><span style="height: 10px;"></span>
+          </div>
+        </div>
+        <div class="sound-card">
+          <div class="sound-name">冰岛苔原·风</div>
+          <div class="mini-wave">
+            <span style="height: 22px;"></span><span style="height: 16px;"></span><span style="height: 28px;"></span><span style="height: 20px;"></span><span style="height: 12px;"></span><span style="height: 26px;"></span>
+          </div>
+        </div>
+        <div class="sound-card">
+          <div class="sound-name">深海颂钵</div>
+          <div class="mini-wave">
+            <span style="height: 32px;"></span><span style="height: 18px;"></span><span style="height: 14px;"></span><span style="height: 24px;"></span><span style="height: 10px;"></span>
+          </div>
+        </div>
+        <div class="sound-card">
+          <div class="sound-name">夜航船 · 低语</div>
+          <div class="mini-wave">
+            <span style="height: 14px;"></span><span style="height: 26px;"></span><span style="height: 20px;"></span><span style="height: 32px;"></span><span style="height: 18px;"></span>
+          </div>
+        </div>
+        <div class="sound-card">
+          <div class="sound-name">松林与溪</div>
+          <div class="mini-wave">
+            <span style="height: 24px;"></span><span style="height: 16px;"></span><span style="height: 30px;"></span><span style="height: 12px;"></span><span style="height: 22px;"></span>
+          </div>
+        </div>
+        <div class="sound-card">
+          <div class="sound-name">Theta 4.5Hz</div>
+          <div class="mini-wave">
+            <span style="height: 28px;"></span><span style="height: 20px;"></span><span style="height: 16px;"></span><span style="height: 24px;"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI 睡前对话 · 高智商低打扰 -->
+    <section class="section">
+      <div class="container grid-2">
+        <div>
+          <h2 class="section-title">AI 睡眠顾问，<br>听你说完那半句。</h2>
+          <p class="section-desc">你只需表达，剩下的交给声景合成。</p>
+        </div>
+        <div class="chat-demo">
+          <div class="bubble user">
+            "明早8点要汇报，脑子很乱。"
+          </div>
+          <div class="bubble ai">
+            听到了。我已经为你合成了带有沉稳钢琴低音的海浪声，它会随着你的呼吸变慢。
+          </div>
+          <div style="margin-top: 32px; font-size: 0.9rem; color: #6B6B6B;">
+            <i class="fa-regular fa-message"></i> 此刻，AI 正在为 2.3k 人调整声景
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 社区切片 · 若隐若现的温度 -->
+    <section class="section">
+      <div class="container">
+        <div class="community-slice">
+          <div class="community-text">
+            <i class="fas fa-snail" style="margin-right: 12px; opacity: 0.6;"></i>
+            此刻，有 12,000+ 只蜗牛正在一起缓慢呼吸。
+          </div>
+          <div class="community-sub">
+            睡觉搭子 · 匿名陪伴 · 早睡挑战
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 蜗牛足迹动画 (缓慢虚线) -->
+    <div class="snail-trail">
+      <div class="trail-line"></div>
+    </div>
+  </main>
+
+  <!-- 页脚 · 戛然而止 -->
+  <footer class="footer container">
+    <div>© 2025 蜗牛助眠 · 缓慢入静</div>
+    <div>
+      <a href="#">隐私政策</a>
+      <a href="#">使用条款</a>
+    </div>
+  </footer>
+
+  <!-- 极简交互：悬停预览（声景圆形） -->
+  <script>
+    (function() {
+      // 增强呼吸感：鼠标进入圆形时改变文案，模拟AI切换
+      const circle = document.getElementById('soundCircle');
+      if (circle) {
+        const freqLabel = circle.querySelector('.freq-label');
+        const playHint = circle.querySelector('.play-hint');
+        const originalHtml = freqLabel.innerHTML;
+        
+        circle.addEventListener('mouseenter', () => {
+          freqLabel.innerHTML = `528 <span class="freq-unit">Hz</span>`;
+          playHint.innerHTML = `<i class="fa-regular fa-circle-pause"></i> 修复频率 · 平静`;
+        });
+        circle.addEventListener('mouseleave', () => {
+          freqLabel.innerHTML = originalHtml;
+          playHint.innerHTML = `<i class="fa-regular fa-circle-play"></i> Theta · 深度放松`;
+        });
+      }
+
+      // 横向滚动容器拖动优化 (可选)
+      const scrollContainer = document.querySelector('.scroll-x');
+      if (scrollContainer) {
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+        scrollContainer.addEventListener('mousedown', (e) => {
+          isDown = true;
+          scrollContainer.style.cursor = 'grabbing';
+          startX = e.pageX - scrollContainer.offsetLeft;
+          scrollLeft = scrollContainer.scrollLeft;
+        });
+        scrollContainer.addEventListener('mouseleave', () => {
+          isDown = false;
+          scrollContainer.style.cursor = 'grab';
+        });
+        scrollContainer.addEventListener('mouseup', () => {
+          isDown = false;
+          scrollContainer.style.cursor = 'grab';
+        });
+        scrollContainer.addEventListener('mousemove', (e) => {
+          if (!isDown) return;
+          e.preventDefault();
+          const x = e.pageX - scrollContainer.offsetLeft;
+          const walk = (x - startX) * 1.2;
+          scrollContainer.scrollLeft = scrollLeft - walk;
+        });
+      }
+
+      // 平滑滚动导航（防止默认锚点跳转突兀）
+      document.querySelectorAll('.nav-links a, .cta-button').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          if (href && href !== '#') {
+            return; // 真实链接会跳转
+          }
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    })();
+  </script>
+  <!-- 设计说明：Makereign风格 · 极细线条 · 呼吸感 · 蜗牛意象内敛 -->
+  <!-- 已根据用户描述添加了夜晚睡眠图片作为首页背景，并将第一屏文字改为白色 -->
+</body>
+</html>
